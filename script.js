@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainScreen = document.getElementById('main-screen');
   const successScreen = document.getElementById('success-screen');
   const btnReset = document.getElementById('btn-reset');
+  const btnCoolVideo = document.getElementById('btn-cool-video');
+  const videoScreen = document.getElementById('video-screen');
+  const coolVideo = document.getElementById('cool-video');
 
   let isEscapingActive = false;
   let escapeCount = 0;
@@ -143,9 +146,15 @@ document.addEventListener('DOMContentLoaded', () => {
     successScreen.classList.remove('hidden');
   });
 
-  btnReset.addEventListener('click', () => {
+  function resetToMainScreen() {
     successScreen.classList.add('hidden');
+    videoScreen.classList.add('hidden');
     mainScreen.classList.remove('hidden');
+
+    if (coolVideo) {
+      coolVideo.pause();
+      coolVideo.currentTime = 0;
+    }
 
     denyBtn.classList.remove('escaping');
     denyBtn.style.display = '';
@@ -156,5 +165,24 @@ document.addEventListener('DOMContentLoaded', () => {
     isEscapingActive = false;
     escapeCount = 0;
     speechBubble.textContent = "Bro... accept the cookie. 🍪";
-  });
+  }
+
+  btnReset.addEventListener('click', resetToMainScreen);
+
+  if (btnCoolVideo) {
+    btnCoolVideo.addEventListener('click', () => {
+      successScreen.classList.add('hidden');
+      videoScreen.classList.remove('hidden');
+      if (coolVideo) {
+        coolVideo.currentTime = 0;
+        coolVideo.play().catch(err => console.log('Autoplay error:', err));
+      }
+    });
+  }
+
+  if (coolVideo) {
+    coolVideo.addEventListener('ended', () => {
+      resetToMainScreen();
+    });
+  }
 });

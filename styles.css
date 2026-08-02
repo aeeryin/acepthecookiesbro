@@ -150,8 +150,14 @@ body {
   color: #ffffff;
 }
 
-.btn-reset {
+.success-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-top: 10px;
+}
+
+.btn-reset {
   padding: 12px 24px;
   font-family: 'Outfit', sans-serif;
   font-size: 1rem;
@@ -161,10 +167,52 @@ body {
   border: none;
   border-radius: 12px;
   cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .btn-reset:hover {
+  background: #1a1a1a;
+  transform: translateY(-2px);
+}
+
+.btn-cool-video {
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
   background: #0E0E0E;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-cool-video:hover {
+  background: #1a1a1a;
+  transform: translateY(-2px);
+}
+
+#video-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+#cool-video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 @media (max-width: 768px) {
