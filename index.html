@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accept Cookies?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="main-screen">
+    <div class="content-left">
+      <h1 class="title">Accept Cookies?</h1>
+      <div class="button-group">
+        <button id="btn-accept" class="btn-accept">Yes, Please!</button>
+        <button id="btn-deny" class="btn-deny">Maybe later</button>
+      </div>
+    </div>
+
+    <div class="cookie-guy-wrapper">
+      <div id="speech-bubble" class="speech-bubble">
+        Bro... accept the cookie. 🍪
+      </div>
+      <img src="cookieguy.png" alt="Cookie Guy" class="cookie-guy-img">
+    </div>
+  </div>
+
+  <div id="success-screen" class="hidden">
+    <img src="blehh.gif" alt="blehh" class="blehh-img">
+    <p class="accepted-text">you really accepted 🙄</p>
+    <button id="btn-reset" class="btn-reset">back</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
